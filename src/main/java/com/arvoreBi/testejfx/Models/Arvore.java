@@ -10,14 +10,10 @@ public class Arvore {
 
     public void inserir (char texto){
         MyNode node = new MyNode(texto);
-        inserirP(node, null);
-
-
+        inserirP(node, root);
     }
 
     private void inserirP(MyNode node, MyNode pai){
-        MyNode temp;
-
         if (root == null){
             root = node;
             return;
@@ -26,6 +22,7 @@ public class Arvore {
         if (node.element == '.'){
             if (pai.left == null){
                 pai.left = node;
+                return;
             }else{
                 inserirP(node, pai.left);
             }
@@ -34,20 +31,11 @@ public class Arvore {
         if (node.element == '-'){
             if (pai.right == null){
                 pai.right = node;
+                return;
             }else{
                 inserirP(node, pai.right);
             }
         }
-
-        if (pai.right == null && node.element == '-'){
-            pai.right = node;
-        }else if (pai.left == null && node.element == '.'){
-            pai.left = node;
-        }else{
-            inserirP(node, pai);
-        }
-
-
-
     }
+
 }
